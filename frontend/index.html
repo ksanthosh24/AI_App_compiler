@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>
+AI App Compiler
+</title>
+
+</head>
+
+
+<body>
+
+
+<h1>
+🤖 AI App Compiler
+</h1>
+
+
+<input 
+id="prompt"
+placeholder="Enter your app idea"
+size="50"
+/>
+
+
+<button onclick="generate()">
+Generate
+</button>
+
+
+<h3>
+Generated Configuration
+</h3>
+
+
+<pre id="result">
+
+</pre>
+
+
+
+<script>
+
+
+async function generate(){
+
+
+let prompt =
+document.getElementById("prompt").value;
+
+
+
+let response =
+await fetch(
+"http://127.0.0.1:8000/generate?prompt="
++
+encodeURIComponent(prompt),
+
+{
+method:"POST"
+}
+
+);
+
+
+
+let data =
+await response.json();
+
+
+
+document.getElementById("result")
+.textContent =
+JSON.stringify(data,null,2);
+
+
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>
